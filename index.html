@@ -1,42 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>let the darkness in</title>
-    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
-    <style>
-    </style>
-  </head>
-  <body class="">
-    <div class="z-10 relative">
-      
+
+<head>
+  <title>let the darkness in</title>
+  <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+  </style>
+</head>
+
+<body class="bg-white">
+  <div class="z-10 relative">
+
     <div class="min-h-screen w-full flex-col flex items-center justify-center">
-  
 
-<!--   <div class="text-whie item-center flex-auo"></div>
- -->  <div class="flex-asuto flex flex-start">
-  <a id="link" class="border-4 flex-1 border-white rounded-lg p-2 shadow-2xl" draggable="true">dark me up</a>
+
+      <!--   <div class="text-whie item-center flex-auo"></div>
+ -->
+      <div class="flex-asuto flex flex-start">
+        <a id="link" class="border-4 flex-1 border-white rounded-lg p-2 shadow-2xl" draggable="true">dark me up</a>
+      </div>
     </div>
-</div>
-</div>
-    <div class="absolute w-full h-full bgk-yellow-100 top-0 opacity-100 z"></div>
-    <div id="dis" class="absolute w-full h-full bgk-yellow-100 top-0 opacity-100 z"></div>
+  </div>
+  <div class="absolute w-full h-full bgk-yellow-100 top-0 opacity-100 z"></div>
+  <div id="dis" class="absolute w-full h-full bgk-yellow-100 top-0 opacity-100 z"></div>
 
 
-<script>
-const theDarkFrom = "https://sladwig.github.io/darkcloud-soundmode/darksound-cloudmode.css";  
-const otherDarknessFrom = new URLSearchParams(window.location.search).get('dark');
-const darkStyle = otherDarknessFrom ?? theDarkFrom;
-const surroundIn = (something) => `javascript:${encodeURIComponent("(function(){"+something+"})();")}`
+  <script>
+    const theDarkFrom = "https://sladwig.github.io/darkcloud-soundmode/darksound-cloudmode.css";
+    const theDarkForce = "https://sladwig.github.io/darkcloud-soundmode/darksound-cloudmode.js";
 
-fetch("bookmarklet.js")
-  .then(r => r.text())
-  .then(darkness => {
-    darkness = darkness.replaceAll('{-URL-}', darkStyle)
+    const otherDarknessFrom = new URLSearchParams(window.location.search).get('dark');
+    const darkStyle = otherDarknessFrom || theDarkForce;
+    const surroundIn = (something) => `javascript:${encodeURIComponent("(function(){"+something+"})();")}`
 
-    document.getElementById('link').href = surroundIn(darkness);
-
-})
-
-</script>
+    fetch("/bookmarklet.js")
+      .then(r => r.text())
+      .then(darkness => {
+        darkness = darkness.replaceAll('{-URL-}', darkStyle)
+        document.getElementById('link').href = surroundIn(darkness);
+      })
+  </script>
 </body>
+
 </html>
